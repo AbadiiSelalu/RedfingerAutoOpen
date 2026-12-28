@@ -14,11 +14,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - name: Ekstrak project
-        run: unzip -o XyLostr-project.zip
       - name: Build
-        run: gradle -p XyLostr assembleDebug
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: XyLostr-APK
-          path: XyLostr/app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
